@@ -198,6 +198,10 @@ body > * { position: relative; z-index: 1; }
 .hero-play::before { content: ''; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(10,22,40,0.62); border: 1.5px solid rgba(255,255,255,0.85); box-shadow: 0 6px 18px rgba(15,30,51,0.45); }
 .hero-play::after { content: ''; position: absolute; left: 50%; top: 50%; margin: -12px 0 0 -7px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #ffffff; }
 .hero-phone-screen.playing .hero-play { opacity: 0; }
+/* Hero 加载中转圈 */
+.hero-phone-screen.waiting .hero-play { opacity: 1; }
+.hero-phone-screen.waiting .hero-play::before { background: rgba(10,22,40,0.55); border: 2.5px solid rgba(255,255,255,0.35); border-top-color: #ffffff; animation: shot-spin 0.9s linear infinite; }
+.hero-phone-screen.waiting .hero-play::after { display: none; }
 .phone-poster { position: absolute; inset: 0; display: flex; }
 .phone-poster svg { width: 100%; height: 100%; display: block; }
 .hero-phone-screen video { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
@@ -354,6 +358,9 @@ body > * { position: relative; z-index: 1; }
   letter-spacing: 1px; pointer-events: none; transition: opacity 0.3s;
 }
 .video-shell.playing .video-hint { opacity: 0; }
+/* 宣传位加载中转圈 */
+.video-shell.waiting .vp-badge circle:nth-child(1) { animation: shot-spin2 0.9s linear infinite; transform-origin: 60px 60px; }
+@keyframes shot-spin2 { to { transform: rotate(360deg); } }
 .video-side { flex: 1; min-width: 260px; }
 .video-side h3 { font-size: 24px; color: var(--c-title); font-weight: 800; margin-bottom: 14px; }
 .video-side p { font-size: 14.5px; color: var(--c-sub); line-height: 1.9; margin-bottom: 18px; }
@@ -439,13 +446,18 @@ body > * { position: relative; z-index: 1; }
 .shot:hover .shot-bright { opacity: 1; }
 .shot:hover .shot-ph { border-color: rgba(127,168,245,0.9); color: #ffffff; }
 .shot-ph { position: absolute; inset: 0; margin: 10px; border-radius: 10px; border: 1.5px dashed rgba(127,168,245,0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(200,220,250,0.75); font-size: 13px; letter-spacing: 1px; text-align: center; padding: 0 12px; transition: border-color 0.3s, color 0.3s; }
-.shot-ph-file { font-size: 11px; color: rgba(160,190,235,0.55); font-family: Consolas, monospace; letter-spacing: 0; }
+.shot-ph-file { display: none; font-size: 11px; color: rgba(160,190,235,0.55); font-family: Consolas, monospace; letter-spacing: 0; }
 /* 点击播放徽标：悬停浮现，播放中隐藏；视频点击才加载 */
 .shot-play { position: absolute; inset: 0; z-index: 3; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 .shot-play::before { content: ''; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(10,22,40,0.62); border: 1.5px solid rgba(255,255,255,0.85); box-shadow: 0 6px 18px rgba(15,30,51,0.45); }
 .shot-play::after { content: ''; position: absolute; left: 50%; top: 50%; margin: -11px 0 0 -6px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #ffffff; }
 .shot:hover .shot-play { opacity: 1; }
 .shot.playing .shot-play { opacity: 0; }
+/* 加载中：播放徽标变旋转圈，起播后取消 */
+.shot.waiting .shot-play { opacity: 1; }
+.shot.waiting .shot-play::before { background: rgba(10,22,40,0.55); border: 2.5px solid rgba(255,255,255,0.35); border-top-color: #ffffff; animation: shot-spin 0.9s linear infinite; }
+.shot.waiting .shot-play::after { display: none; }
+@keyframes shot-spin { to { transform: rotate(360deg); } }
 .shot figcaption { margin-top: 10px; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--c-title); transition: color 0.25s; }
 .shot:hover figcaption { color: var(--c-brand); }
 
@@ -917,25 +929,25 @@ body > * { position: relative; z-index: 1; }
     <div class="shot-track">
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>本地音乐 · 待补视频</span><span class="shot-ph-file">shots/source-local.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>本地音乐 · 界面演示</span><span class="shot-ph-file">shots/source-local.webm</span></span>
           <img class="shot-i" src="shots/source-local.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/source-local.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>本地音乐</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>B站音源 · 待补视频</span><span class="shot-ph-file">shots/source-bilibili.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>B站音源 · 界面演示</span><span class="shot-ph-file">shots/source-bilibili.webm</span></span>
           <img class="shot-i" src="shots/source-bilibili.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/source-bilibili.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>B站音源</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>云盘音源 · 待补视频</span><span class="shot-ph-file">shots/source-cloud.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>云盘音源 · 界面演示</span><span class="shot-ph-file">shots/source-cloud.webm</span></span>
           <img class="shot-i" src="shots/source-cloud.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/source-cloud.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>云盘音源</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>网络电台 · 待补视频</span><span class="shot-ph-file">shots/source-radio.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>网络电台 · 界面演示</span><span class="shot-ph-file">shots/source-radio.webm</span></span>
           <img class="shot-i" src="shots/source-radio.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/source-radio.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>网络电台</figcaption>
       </figure>
@@ -956,43 +968,43 @@ body > * { position: relative; z-index: 1; }
     <div class="shot-track">
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>默认 · 待补视频</span><span class="shot-ph-file">shots/bg-default.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>默认 · 界面演示</span><span class="shot-ph-file">shots/bg-default.webm</span></span>
           <img class="shot-i" src="shots/bg-default.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-default.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>默认</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>双色 · 待补视频</span><span class="shot-ph-file">shots/bg-duo.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>双色 · 界面演示</span><span class="shot-ph-file">shots/bg-duo.webm</span></span>
           <img class="shot-i" src="shots/bg-duo.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-duo.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>双色</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>烟雾 · 待补视频</span><span class="shot-ph-file">shots/bg-smoke.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>烟雾 · 界面演示</span><span class="shot-ph-file">shots/bg-smoke.webm</span></span>
           <img class="shot-i" src="shots/bg-smoke.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-smoke.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>烟雾</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>极光 · 待补视频</span><span class="shot-ph-file">shots/bg-aurora.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>极光 · 界面演示</span><span class="shot-ph-file">shots/bg-aurora.webm</span></span>
           <img class="shot-i" src="shots/bg-aurora.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-aurora.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>极光</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>星空 · 待补视频</span><span class="shot-ph-file">shots/bg-starry.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>星空 · 界面演示</span><span class="shot-ph-file">shots/bg-starry.webm</span></span>
           <img class="shot-i" src="shots/bg-starry.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-starry.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>星空</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>月夜 · 待补视频</span><span class="shot-ph-file">shots/bg-moonlight.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>月夜 · 界面演示</span><span class="shot-ph-file">shots/bg-moonlight.webm</span></span>
           <img class="shot-i" src="shots/bg-moonlight.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-moonlight.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>月夜</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>深海 · 待补视频</span><span class="shot-ph-file">shots/bg-deepsea.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>深海 · 界面演示</span><span class="shot-ph-file">shots/bg-deepsea.webm</span></span>
           <img class="shot-i" src="shots/bg-deepsea.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-deepsea.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>深海</figcaption>
       </figure>
@@ -1013,37 +1025,37 @@ body > * { position: relative; z-index: 1; }
     <div class="shot-track">
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>经典 · 待补视频</span><span class="shot-ph-file">shots/style-classic.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>经典 · 界面演示</span><span class="shot-ph-file">shots/style-classic.webm</span></span>
           <img class="shot-i" src="shots/style-classic.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-classic.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>经典</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>沉浸 · 待补视频</span><span class="shot-ph-file">shots/style-immersive.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>沉浸 · 界面演示</span><span class="shot-ph-file">shots/style-immersive.webm</span></span>
           <img class="shot-i" src="shots/style-immersive.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-immersive.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>沉浸</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>唱机 · 待补视频</span><span class="shot-ph-file">shots/style-vinyl.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>唱机 · 界面演示</span><span class="shot-ph-file">shots/style-vinyl.webm</span></span>
           <img class="shot-i" src="shots/style-vinyl.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-vinyl.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>唱机</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>轮播 · 待补视频</span><span class="shot-ph-file">shots/style-carousel.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>轮播 · 界面演示</span><span class="shot-ph-file">shots/style-carousel.webm</span></span>
           <img class="shot-i" src="shots/style-carousel.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-carousel.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>轮播</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>拼贴 · 待补视频</span><span class="shot-ph-file">shots/style-collage.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>拼贴 · 界面演示</span><span class="shot-ph-file">shots/style-collage.webm</span></span>
           <img class="shot-i" src="shots/style-collage.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-collage.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>拼贴</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>画廊 · 待补视频</span><span class="shot-ph-file">shots/style-gallery.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>画廊 · 界面演示</span><span class="shot-ph-file">shots/style-gallery.webm</span></span>
           <img class="shot-i" src="shots/style-gallery.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-gallery.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>画廊</figcaption>
       </figure>
@@ -1064,49 +1076,49 @@ body > * { position: relative; z-index: 1; }
     <div class="shot-track">
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>流光 · 待补视频</span><span class="shot-ph-file">shots/lyric-glow.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>流光 · 界面演示</span><span class="shot-ph-file">shots/lyric-glow.webm</span></span>
           <img class="shot-i" src="shots/lyric-glow.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-glow.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>流光</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>时计 · 待补视频</span><span class="shot-ph-file">shots/lyric-pendolo.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>时计 · 界面演示</span><span class="shot-ph-file">shots/lyric-pendolo.webm</span></span>
           <img class="shot-i" src="shots/lyric-pendolo.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-pendolo.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>时计</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>心象 · 待补视频</span><span class="shot-ph-file">shots/lyric-cadenza.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>心象 · 界面演示</span><span class="shot-ph-file">shots/lyric-cadenza.webm</span></span>
           <img class="shot-i" src="shots/lyric-cadenza.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-cadenza.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>心象</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>倾诉 · 待补视频</span><span class="shot-ph-file">shots/lyric-tilt.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>倾诉 · 界面演示</span><span class="shot-ph-file">shots/lyric-tilt.webm</span></span>
           <img class="shot-i" src="shots/lyric-tilt.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-tilt.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>倾诉</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>云阶 · 待补视频</span><span class="shot-ph-file">shots/lyric-partita.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>云阶 · 界面演示</span><span class="shot-ph-file">shots/lyric-partita.webm</span></span>
           <img class="shot-i" src="shots/lyric-partita.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-partita.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>云阶</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>浮名 · 待补视频</span><span class="shot-ph-file">shots/lyric-fume.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>浮名 · 界面演示</span><span class="shot-ph-file">shots/lyric-fume.webm</span></span>
           <img class="shot-i" src="shots/lyric-fume.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-fume.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>浮名</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>镜台 · 待补视频</span><span class="shot-ph-file">shots/lyric-diorama.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>镜台 · 界面演示</span><span class="shot-ph-file">shots/lyric-diorama.webm</span></span>
           <img class="shot-i" src="shots/lyric-diorama.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-diorama.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>镜台</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>星空 · 待补视频</span><span class="shot-ph-file">shots/lyric-starfield.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>星空 · 界面演示</span><span class="shot-ph-file">shots/lyric-starfield.webm</span></span>
           <img class="shot-i" src="shots/lyric-starfield.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-starfield.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>星空</figcaption>
       </figure>
@@ -1127,67 +1139,67 @@ body > * { position: relative; z-index: 1; }
     <div class="shot-track">
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>柱状 · 待补视频</span><span class="shot-ph-file">shots/spec-bars.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>柱状 · 界面演示</span><span class="shot-ph-file">shots/spec-bars.webm</span></span>
           <img class="shot-i" src="shots/spec-bars.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-bars.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>柱状</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>酷狗柱状 · 待补视频</span><span class="shot-ph-file">shots/spec-kugou.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>酷狗柱状 · 界面演示</span><span class="shot-ph-file">shots/spec-kugou.webm</span></span>
           <img class="shot-i" src="shots/spec-kugou.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-kugou.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>酷狗柱状</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>AI 语音 · 待补视频</span><span class="shot-ph-file">shots/spec-aivoice.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>AI 语音 · 界面演示</span><span class="shot-ph-file">shots/spec-aivoice.webm</span></span>
           <img class="shot-i" src="shots/spec-aivoice.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-aivoice.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>AI 语音</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>波形柱 · 待补视频</span><span class="shot-ph-file">shots/spec-waveform.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>波形柱 · 界面演示</span><span class="shot-ph-file">shots/spec-waveform.webm</span></span>
           <img class="shot-i" src="shots/spec-waveform.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-waveform.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>波形柱</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>扩散圆环 · 待补视频</span><span class="shot-ph-file">shots/spec-ripple.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>扩散圆环 · 界面演示</span><span class="shot-ph-file">shots/spec-ripple.webm</span></span>
           <img class="shot-i" src="shots/spec-ripple.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-ripple.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>扩散圆环</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>波浪圆环 · 待补视频</span><span class="shot-ph-file">shots/spec-wavering.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>波浪圆环 · 界面演示</span><span class="shot-ph-file">shots/spec-wavering.webm</span></span>
           <img class="shot-i" src="shots/spec-wavering.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-wavering.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>波浪圆环</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>竖条 · 待补视频</span><span class="shot-ph-file">shots/spec-vbars.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>竖条 · 界面演示</span><span class="shot-ph-file">shots/spec-vbars.webm</span></span>
           <img class="shot-i" src="shots/spec-vbars.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-vbars.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>竖条</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>圆点 · 待补视频</span><span class="shot-ph-file">shots/spec-dots.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>圆点 · 界面演示</span><span class="shot-ph-file">shots/spec-dots.webm</span></span>
           <img class="shot-i" src="shots/spec-dots.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-dots.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>圆点</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>波浪线 · 待补视频</span><span class="shot-ph-file">shots/spec-waveline.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>波浪线 · 界面演示</span><span class="shot-ph-file">shots/spec-waveline.webm</span></span>
           <img class="shot-i" src="shots/spec-waveline.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-waveline.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>波浪线</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>渐变柱状 · 待补视频</span><span class="shot-ph-file">shots/spec-gradient.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>渐变柱状 · 界面演示</span><span class="shot-ph-file">shots/spec-gradient.webm</span></span>
           <img class="shot-i" src="shots/spec-gradient.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-gradient.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>渐变柱状</figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-frame">
-          <div class="shot-zoom"><span class="shot-ph"><span>经典圆环 · 待补视频</span><span class="shot-ph-file">shots/spec-ring.webm</span></span>
+          <div class="shot-zoom"><span class="shot-ph"><span>经典圆环 · 界面演示</span><span class="shot-ph-file">shots/spec-ring.webm</span></span>
           <img class="shot-i" src="shots/spec-ring.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-ring.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
         <figcaption>经典圆环</figcaption>
       </figure>
@@ -1454,25 +1466,45 @@ body > * { position: relative; z-index: 1; }
   document.querySelectorAll('.shot').forEach(function (slot) {
     function img() { return slot.querySelector('img.shot-i'); }
     function vid() { return slot.querySelector('video.shot-v'); }
+    function ph() { return slot.querySelector('.shot-ph'); }
     var im = img();
-    /* 截图缺失时移除，露出占位框 */
-    if (im) im.addEventListener('error', function () { if (im.parentNode) im.remove(); });
+    /* 截图就绪后立即隐藏占位框，避免加载期间透出误导文案；缺失时才露出 */
+    if (im) {
+      im.addEventListener('load', function () { var p = ph(); if (p) p.style.display = 'none'; });
+      im.addEventListener('error', function () {
+        var p = ph();
+        if (p) { p.style.display = ''; var t = p.querySelector('span'); if (t) t.textContent = '截图缺失'; }
+        if (im.parentNode) im.remove();
+      });
+    }
     slot.addEventListener('click', function () {
       var v = vid(); if (!v) return;
+      var p0 = ph(); if (p0) p0.style.display = 'none';
       if (!v.getAttribute('src')) {
-        /* 首次点击：此刻才真正发起视频请求 */
+        /* 首次点击：此刻才真正发起视频请求，加载期间显示转圈 */
+        slot.classList.add('waiting');
         v.src = v.getAttribute('data-src');
         v.load();
         v.setAttribute('aria-label', '界面演示视频');
         var p = v.play(); if (p && p.catch) p.catch(function () {});
+        v.addEventListener('canplay', function () { slot.classList.remove('waiting'); }, { once: true });
+        v.addEventListener('error', function () {
+          slot.classList.remove('waiting');
+          var pe = ph();
+          if (pe) { pe.style.display = ''; var t = pe.querySelector('span'); if (t) t.textContent = '视频加载失败，点我重试'; }
+          v.removeAttribute('src');
+        }, { once: true });
       } else if (v.paused) {
+        slot.classList.add('waiting');
         var p2 = v.play(); if (p2 && p2.catch) p2.catch(function () {});
+        v.addEventListener('canplay', function () { slot.classList.remove('waiting'); }, { once: true });
       } else {
         v.pause();
       }
     });
     /* 播放中盖住截图；暂停回到截图首帧 */
     slot.addEventListener('play', function () {
+      slot.classList.remove('waiting');
       slot.classList.add('playing');
       var i = img(); if (i) i.style.visibility = 'hidden';
     }, true);
@@ -1492,18 +1524,26 @@ body > * { position: relative; z-index: 1; }
       function hidePoster() { if (poster) poster.style.display = 'none'; if (hint) hint.style.display = 'none'; }
       shell.addEventListener('click', function () {
         if (!pv.getAttribute('src')) {
-          /* 首次点击：此刻才真正发起视频请求 */
+          /* 首次点击：此刻才真正发起视频请求，加载期间显示转圈，起播后才藏封面 */
+          shell.classList.add('waiting');
           pv.src = pv.getAttribute('data-src');
           pv.load();
+          pv.addEventListener('canplay', function () { shell.classList.remove('waiting'); hidePoster(); }, { once: true });
+          pv.addEventListener('error', function () {
+            shell.classList.remove('waiting');
+            pv.removeAttribute('src');
+            if (poster) poster.style.display = '';
+            var note = poster && poster.querySelector('.vp-note');
+            if (note) note.textContent = '视频加载失败，请检查网络后点击重试';
+          }, { once: true });
         }
-        hidePoster();
         if (pv.paused) {
           var p = pv.play(); if (p && p.catch) p.catch(function () {});
         } else {
           pv.pause();
         }
       });
-      pv.addEventListener('play', function () { shell.classList.add('playing'); }, true);
+      pv.addEventListener('play', function () { shell.classList.remove('waiting'); shell.classList.add('playing'); hidePoster(); }, true);
       pv.addEventListener('pause', function () { shell.classList.remove('playing'); }, true);
       /* 封面图缺失时退回占位背景 */
       var pimg = poster && poster.querySelector('.vp-img');
@@ -1660,8 +1700,11 @@ body > * { position: relative; z-index: 1; }
     heroWrap.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('.hero-sound')) return;
       if (!heroVid.getAttribute('src')) {
+        heroWrap.classList.add('waiting');
         heroVid.src = heroVid.getAttribute('data-src');
         heroVid.load();
+        heroVid.addEventListener('canplay', function () { heroWrap.classList.remove('waiting'); }, { once: true });
+        heroVid.addEventListener('error', function () { heroWrap.classList.remove('waiting'); heroVid.removeAttribute('src'); }, { once: true });
       }
       if (heroVid.paused) {
         var p = heroVid.play(); if (p && p.catch) p.catch(function () {});
@@ -1669,7 +1712,7 @@ body > * { position: relative; z-index: 1; }
         heroVid.pause();
       }
     });
-    heroVid.addEventListener('play', function () { heroWrap.classList.add('playing'); }, true);
+    heroVid.addEventListener('play', function () { heroWrap.classList.remove('waiting'); heroWrap.classList.add('playing'); }, true);
     heroVid.addEventListener('pause', function () { heroWrap.classList.remove('playing'); }, true);
     /* 滚出视口时暂停节能（回来不自动播，点击再播） */
     if ('IntersectionObserver' in window) {
