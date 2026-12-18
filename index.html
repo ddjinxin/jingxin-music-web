@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>静心音乐 TclawPlay — 心静，音自清</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+/* ========== Reset & Base ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+/* ========== 日/夜主题变量：日「松烟纸」/ 夜「墨松夜」 ========== */
+:root {
+  --c-text: #37423a; --c-title: #1f2a24; --c-sub: #67756a;
+  --c-brand: #3f6a52;
+  --c-line: #e5e4da; --c-line-strong: #d0d2c2;
+  --c-surface: #fffcf5; --c-surface-2: #f8f6ee; --c-surface-3: #f0efe3;
+  --c-chip: #e7efe5;
+  --c-page-a: #f7f6f0; --c-page-b: #fffcf5; --c-page-c: #ebeadb;
+  --c-glow-1: rgba(255,255,255,0.60); --c-glow-2: rgba(124,169,139,0.10);
+  --c-nav-bg: rgba(255,252,245,0.92);
+  --c-acc-a: #355440; --c-acc-b: #7ca98b;
+  --c-fade: #fffcf5;
+}
+body.night {
+  color-scheme: dark;
+  --c-text: #c4d0c4; --c-title: #e8f1e7; --c-sub: #90a190;
+  --c-brand: #8fc7a0;
+  --c-line: #223129; --c-line-strong: #34483c;
+  --c-surface: #0f1613; --c-surface-2: #121a16; --c-surface-3: #16211b;
+  --c-chip: #1a2a20;
+  --c-page-a: #0c1210; --c-page-b: #0f1613; --c-page-c: #0a100e;
+  --c-glow-1: rgba(124,169,139,0.08); --c-glow-2: rgba(53,84,64,0.20);
+  --c-nav-bg: rgba(10,16,13,0.92);
+  --c-acc-a: #2f4a3b; --c-acc-b: #77b48a;
+  --c-fade: #0f1613;
+}
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+  color: var(--c-text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 0 56px;
+  background: linear-gradient(160deg, var(--c-page-a) 0%, var(--c-page-b) 45%, var(--c-page-c) 100%);
+  min-height: 100vh;
+  transition: color 0.35s;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 35% at 18% 8%, var(--c-glow-1) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 88% 90%, var(--c-glow-2) 0%, transparent 55%);
+}
+body > * { position: relative; z-index: 1; }
+
+/* ========== 顶部导航 ========== */
+.nav {
+  background: var(--c-nav-bg);
+  border-bottom: 1px solid var(--c-line);
+  padding: 16px clamp(24px, 5vw, 72px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.nav-logo { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 800; color: var(--c-title); text-decoration: none; }
+.nav-logo .logo-badge {
+  width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+}
+.nav-logo .logo-badge img {
+  width: 38px; height: 38px; border-radius: 11px; display: block;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+}
+.nav-logo .logo-badge img { width: 38px; height: 38px; border-radius: 11px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.22); background: #2a2055; }
+.nav-links { display: flex; gap: 30px; list-style: none; flex-wrap: wrap; }
+.nav-links a { font-size: 15px; color: var(--c-sub); text-decoration: none; font-weight: 500; transition: color 0.25s; }
+.nav-links a:hover { color: var(--c-brand); }
+.nav-version { font-size: 12px; font-weight: 600; color: var(--c-brand); background: var(--c-chip); border: 1px solid var(--c-line-strong); border-radius: 20px; padding: 5px 13px; white-space: nowrap; }
+
+/* ========== Hero（大气版） ========== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 20%, rgba(124,169,139,0.30) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 10% 90%, rgba(44,74,58,0.5) 0%, transparent 55%),
+    linear-gradient(135deg, #0c1a14 0%, #1f3d2f 45%, #4a7a5e 100%);
+  color: #ffffff;
+  border-radius: 0;
+  margin-top: 0;
+  padding: 72px clamp(40px, 7vw, 128px);
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  box-shadow: 0 20px 60px rgba(10,22,38,0.35);
+}
+/* Hero 网格底纹 + 斜向光束 */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px),
+    linear-gradient(115deg, transparent 33%, rgba(255,255,255,0.06) 42%, rgba(139,199,160,0.18) 50%, rgba(255,255,255,0.06) 58%, transparent 67%);
+  background-size: 44px 44px, 44px 44px, 100% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 92% 85% at 50% 38%, #000 30%, transparent 82%);
+  mask-image: radial-gradient(ellipse 92% 85% at 50% 38%, #000 30%, transparent 82%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle 1.5px at 12% 30%, rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(circle 1px at 22% 60%, rgba(255,255,255,0.28) 0%, transparent 100%),
+    radial-gradient(circle 1.5px at 32% 20%, rgba(255,255,255,0.22) 0%, transparent 100%),
+    radial-gradient(circle 1px at 8% 75%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(circle 1.2px at 40% 78%, rgba(255,255,255,0.2) 0%, transparent 100%);
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-content { flex: 1; min-width: 300px; }
+.hero-tag {
+  display: inline-block;
+  font-size: 13px; font-weight: 600; letter-spacing: 3px;
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 20px; padding: 6px 16px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 58px; font-weight: 800; line-height: 1.2; margin: 0 0 8px 0; letter-spacing: 1px;
+  color: #ffffff;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero h1 {
+    background: linear-gradient(110deg, #ffffff 15%, #cfe8d6 32%, #ffffff 48%, #e3f3e7 62%, #ffffff 78%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: h1shine 5s linear infinite;
+  }
+}
+@keyframes h1shine { to { background-position: 200% center; } }
+.hero-slogan { font-size: 22px; font-weight: 300; color: rgba(255,255,255,0.75); letter-spacing: 6px; margin-bottom: 26px; }
+.hero-desc { font-size: 17px; color: rgba(255,255,255,0.88); line-height: 1.9; max-width: 520px; margin-bottom: 14px; }
+.hero-note { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 34px; }
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 16px; font-weight: 600; text-decoration: none;
+  border-radius: 12px; padding: 14px 32px; transition: all 0.25s;
+}
+.btn-solid { background: #ffffff; color: #2c4a3a; box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+.btn-solid:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.32); }
+.btn-ghost { color: #ffffff; border: 1px solid rgba(255,255,255,0.5); }
+.btn-ghost:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+.hero-stage { flex-shrink: 0; position: relative; }
+.hero-stage .glow {
+  position: absolute; inset: -40px;
+  background: radial-gradient(ellipse 60% 55% at 50% 55%, rgba(124,169,139,0.40) 0%, transparent 70%);
+  filter: blur(20px);
+  z-index: -1;
+}
+.hero-stage .float-card {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  border: 2px solid rgba(255,255,255,0.25);
+  z-index: 2;
+}
+.hero-stage .fc-1 { left: -66px; top: 58px; transform: rotate(-9deg); }
+.hero-stage .fc-2 { right: -60px; bottom: 96px; transform: rotate(7deg); }
+
+/* 竖屏手机视频位 */
+.hero-phone-frame {
+  width: 320px;
+  background: linear-gradient(160deg, #1a2620, #0c1610);
+  border-radius: 48px;
+  padding: 12px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.hero-phone-screen {
+  position: relative;
+  aspect-ratio: 1/2;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #0f1e33;
+  cursor: pointer;
+}
+/* 未播放时叠加点击播放徽标，播放后隐藏 */
+.hero-play { position: absolute; inset: 0; z-index: 2; opacity: 1; transition: opacity 0.3s; pointer-events: none; }
+.hero-play::before { content: ''; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(10,22,40,0.62); border: 1.5px solid rgba(255,255,255,0.85); box-shadow: 0 6px 18px rgba(15,30,51,0.45); }
+.hero-play::after { content: ''; position: absolute; left: 50%; top: 50%; margin: -12px 0 0 -7px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #ffffff; }
+.hero-phone-screen.playing .hero-play { opacity: 0; }
+.phone-poster { position: absolute; inset: 0; display: flex; }
+.phone-poster svg { width: 100%; height: 100%; display: block; }
+.hero-phone-screen video { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
+.hero-phone-cap { margin-top: 16px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 1px; }
+.hero-sound { position: absolute; right: 12px; bottom: 42px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.28); background: rgba(8,16,26,0.55); color: #ffffff; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.hero-sound:hover { background: rgba(8,16,26,0.8); border-color: rgba(255,255,255,0.5); transform: scale(1.06); }
+.hero-sound .hs-on { display: none; }
+.hero-sound.on { border-color: #8fc7a0; color: #d7f6e0; }
+.hero-sound.on .hs-off { display: none; }
+.hero-sound.on .hs-on { display: block; }
+
+/* ========== 区块通用 ========== */
+.section {
+  background: var(--c-surface);
+  border-radius: 0;
+  box-shadow: 0 8px 40px rgba(15,30,51,0.07);
+  padding: 56px clamp(40px, 7vw, 128px);
+  margin-top: 40px;
+}
+.section-head { margin-bottom: 40px; }
+.section-head .tag {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  letter-spacing: 4px; color: var(--c-brand); margin-bottom: 12px;
+}
+.section-head h2 { font-size: 36px; font-weight: 800; color: var(--c-title); line-height: 1.3; }
+.section-head p { font-size: 16px; color: var(--c-sub); margin-top: 12px; max-width: 780px; }
+.accent-line { width: 64px; height: 5px; background: linear-gradient(90deg, var(--c-acc-a), var(--c-acc-b)); border-radius: 3px; margin: 18px 0 0 0; }
+
+/* ========== 数据条（大数字渐变） ========== */
+.stat-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px; }
+.stat {
+  text-align: center; padding: 36px 16px;
+  background: linear-gradient(180deg, var(--c-surface-2), var(--c-surface-3));
+  border: 1px solid var(--c-line); border-radius: 16px;
+  transition: all 0.25s;
+}
+.stat:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(59,130,246,0.15); border-color: var(--c-line-strong); }
+.stat .num {
+  font-size: 42px; font-weight: 800; line-height: 1.1;
+  background: linear-gradient(135deg, var(--c-acc-a), var(--c-acc-b));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat .label { font-size: 14px; color: var(--c-sub); margin-top: 8px; }
+
+/* ========== 卡片网格 ========== */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.fcard {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 16px; padding: 30px 28px;
+  transition: all 0.28s;
+  position: relative;
+  overflow: hidden;
+}
+.fcard::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--c-acc-a), var(--c-acc-b));
+  opacity: 0; transition: opacity 0.28s;
+}
+.fcard:hover { border-color: var(--c-line-strong); box-shadow: 0 14px 36px rgba(59,130,246,0.16); transform: translateY(-4px); }
+.fcard:hover::before { opacity: 1; }
+.fcard::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(79,142,247,0.13), transparent 45%);
+  opacity: 0; transition: opacity 0.25s; pointer-events: none;
+}
+.fcard:hover::after { opacity: 1; }
+.fcard.tilting { transition: box-shadow 0.28s, border-color 0.28s; }
+
+/* ========== 跑马灯 ========== */
+.marquee {
+  overflow: hidden;
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+  border-radius: 0;
+  padding: 16px 0;
+  margin-top: 24px;
+  position: relative;
+  box-shadow: 0 4px 24px rgba(15,30,51,0.05);
+}
+.marquee::before, .marquee::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 110px; z-index: 2; pointer-events: none;
+}
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--c-fade) 15%, transparent); }
+.marquee::after { right: 0; background: linear-gradient(-90deg, var(--c-fade) 15%, transparent); }
+.marquee-track {
+  display: flex; align-items: center;
+  width: max-content;
+  animation: marqueeMove 30s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 14px; font-weight: 600; color: var(--c-sub); white-space: nowrap;
+}
+.marquee-item::after { content: '·'; color: var(--c-brand); font-size: 20px; margin-left: 28px; }
+@keyframes marqueeMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 { animation: none; }
+  .marquee-track { animation: none; }
+  html { scroll-behavior: auto; }
+}
+.fcard .ficon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--c-chip), var(--c-line-strong));
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.fcard .ficon svg { stroke: var(--c-brand); }
+.fcard h3 { font-size: 19px; font-weight: 700; color: var(--c-title); margin-bottom: 10px; }
+.fcard p { font-size: 14px; color: var(--c-sub); line-height: 1.75; }
+
+/* ========== 视频宣传位 ========== */
+.video-wrap { display: flex; gap: 40px; align-items: center; }
+.video-stage { flex: 1.4; position: relative; min-width: 0; }
+.car-frame {
+  background: linear-gradient(160deg, #1a2620, #14231c);
+  border-radius: 22px;
+  padding: 18px 18px 26px;
+  box-shadow: 0 24px 60px rgba(15,30,51,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.car-frame .frame-bottom { width: 120px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.18); margin: 14px auto 0; }
+.video-shell {
+  position: relative; border-radius: 12px; overflow: hidden; background: #0a1626; aspect-ratio: 16/9;
+  cursor: pointer;
+}
+.video-poster {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1f3d2f 0%, #0f211a 100%);
+}
+.video-poster .vp-note {
+  position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
+  font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 1px;
+  z-index: 2; text-shadow: 0 1px 4px rgba(10,22,38,0.8);
+}
+.video-poster .vp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-poster .vp-badge { position: relative; z-index: 2; filter: drop-shadow(0 6px 18px rgba(15,30,51,0.5)); }
+.video-shell video { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
+.video-hint {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  background: linear-gradient(transparent, rgba(10,22,38,0.85));
+  color: rgba(255,255,255,0.85); font-size: 12.5px;
+  padding: 28px 18px 12px; text-align: center;
+  letter-spacing: 1px; pointer-events: none; transition: opacity 0.3s;
+}
+.video-shell.playing .video-hint { opacity: 0; }
+.video-side { flex: 1; min-width: 260px; }
+.video-side h3 { font-size: 24px; color: var(--c-title); font-weight: 800; margin-bottom: 14px; }
+.video-side p { font-size: 14.5px; color: var(--c-sub); line-height: 1.9; margin-bottom: 18px; }
+.video-side .vlist { list-style: none; margin-bottom: 22px; }
+.video-side .vlist li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 14px; color: var(--c-text); line-height: 1.7; margin-bottom: 12px;
+}
+.video-side .vlist li::before { content: '▷'; color: var(--c-brand); font-size: 12px; margin-top: 4px; }
+.video-side a.btn svg { stroke: var(--c-brand); }
+.video-side .btn { font-size: 14.5px; padding: 11px 24px; }
+
+/* ========== 横向滚动展示（轮播轨道） ========== */
+.gallery-section { overflow: hidden; }
+.gallery-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 14px; }
+.gallery-arrows { display: flex; gap: 10px; }
+.g-arrow {
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--c-line); background: var(--c-surface);
+  font-size: 19px; color: var(--c-brand); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.22s; user-select: none;
+}
+.g-arrow:hover { background: var(--c-brand); color: #ffffff; border-color: var(--c-brand); box-shadow: 0 6px 18px rgba(59,130,246,0.35); }
+.g-dots { display: flex; gap: 8px; }
+.g-dot { width: 9px; height: 9px; border-radius: 5px; border: none; background: var(--c-line-strong); cursor: pointer; padding: 0; transition: all 0.25s; }
+.g-dot.active { width: 28px; background: linear-gradient(90deg, var(--c-acc-a), var(--c-acc-b)); }
+.gallery-track {
+  display: flex; gap: 26px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 10px 4px 22px;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+.gallery-track::-webkit-scrollbar-thumb { background: var(--c-line-strong); border-radius: 3px; }
+.gallery-track::-webkit-scrollbar-track { background: transparent; }
+.g-item {
+  flex: 0 0 248px;
+  scroll-snap-align: center;
+  text-align: center;
+  user-select: none;
+}
+.g-item .g-screen {
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(15,30,51,0.18);
+  transition: transform 0.28s, box-shadow 0.28s;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+}
+.g-item:hover .g-screen { transform: translateY(-6px) scale(1.02); box-shadow: 0 22px 48px rgba(59,130,246,0.28); }
+.g-item h3 { font-size: 17px; font-weight: 700; color: var(--c-title); margin-top: 16px; }
+.g-item p { font-size: 12.5px; color: var(--c-sub); margin-top: 4px; line-height: 1.6; }
+.g-item svg { display: block; width: 100%; height: auto; }
+
+/* ========== 多组横屏截图轨 ========== */
+.shot-group { margin-top: 44px; }
+.shot-group-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.shot-title { font-size: 20px; font-weight: 800; color: var(--c-title); }
+.shot-desc { font-size: 13px; color: var(--c-sub); margin-top: 4px; }
+.shot-nav { display: flex; gap: 8px; }
+.s-arrow { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-brand); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.22s; }
+.s-arrow:hover { background: var(--c-brand); color: #ffffff; border-color: var(--c-brand); box-shadow: 0 6px 16px rgba(59,130,246,0.3); }
+.shot-track { display: flex; gap: 18px; overflow-x: auto; overflow-y: hidden; scroll-behavior: auto; scroll-snap-type: none; padding: 4px 2px 14px; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--c-line-strong) transparent; }
+.shot-track.dragging { cursor: grabbing; scroll-behavior: auto; }
+.shot-track::-webkit-scrollbar { height: 5px; }
+.shot-track::-webkit-scrollbar-thumb { background: var(--c-line-strong); border-radius: 3px; }
+.shot-track::-webkit-scrollbar-track { background: transparent; }
+.shot { flex: 0 0 340px; margin: 0; position: relative; z-index: 1; cursor: pointer; }
+/* 框体：6px 金属镀层（斜向高光带 + 拉丝纹理 + 机加工倒角），内层深底承托视频 */
+.shot-frame { position: relative; aspect-ratio: 16/10; border-radius: 18px; overflow: hidden; border: 6px solid transparent; background: linear-gradient(160deg, #16233a, #0a1626) padding-box, repeating-linear-gradient(90deg, rgba(255,255,255,0.055) 0 1px, rgba(255,255,255,0) 1px 2px, rgba(0,0,0,0.06) 2px 3px) border-box, linear-gradient(138deg, var(--mt-h) 0%, var(--mt-m) 10%, var(--mt-d) 26%, var(--mt-d) 38%, var(--mt-h2) 52%, var(--mt-m) 64%, var(--mt-d) 84%, var(--mt-h) 100%) border-box; box-shadow: 0 0 0 1px rgba(12,22,36,0.55), 0 12px 32px rgba(15,30,51,0.28), inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(0,0,0,0.55), inset 1px 0 0 rgba(255,255,255,0.10), inset -1px 0 0 rgba(0,0,0,0.22), inset 0 0 0 1px rgba(0,0,0,0.18); transition: box-shadow 0.3s; box-sizing: content-box; width: 328px; }
+.shot:hover .shot-frame { box-shadow: 0 0 0 1px rgba(255,255,255,0.32), 0 22px 48px var(--mt-glow), inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(0,0,0,0.55), inset 1px 0 0 rgba(255,255,255,0.16), inset -1px 0 0 rgba(0,0,0,0.22), inset 0 0 0 1px rgba(0,0,0,0.18); }
+/* 内容层：悬停整体放大 + 提亮（外框不动，内容裁切在圆角内） */
+.shot-zoom { position: absolute; inset: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.shot:hover .shot-zoom { transform: scale(1.12); }
+.shot-zoom img, .shot-zoom video, .shot-zoom .shot-ph { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shot-zoom img, .shot-zoom video { object-fit: cover; }
+/* 视频播放中隐藏提亮遮罩，画面原色呈现 */
+.shot.playing .shot-bright { opacity: 0 !important; }
+.shot-bright { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,0.30), rgba(180,205,255,0.14)); opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 2; }
+.shot:hover .shot-bright { opacity: 1; }
+.shot:hover .shot-ph { border-color: rgba(127,168,245,0.9); color: #ffffff; }
+.shot-ph { position: absolute; inset: 0; margin: 10px; border-radius: 10px; border: 1.5px dashed rgba(127,168,245,0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(200,220,250,0.75); font-size: 13px; letter-spacing: 1px; text-align: center; padding: 0 12px; transition: border-color 0.3s, color 0.3s; }
+.shot-ph-file { font-size: 11px; color: rgba(160,190,235,0.55); font-family: Consolas, monospace; letter-spacing: 0; }
+/* 点击播放徽标：悬停浮现，播放中隐藏；视频点击才加载 */
+.shot-play { position: absolute; inset: 0; z-index: 3; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.shot-play::before { content: ''; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(10,22,40,0.62); border: 1.5px solid rgba(255,255,255,0.85); box-shadow: 0 6px 18px rgba(15,30,51,0.45); }
+.shot-play::after { content: ''; position: absolute; left: 50%; top: 50%; margin: -11px 0 0 -6px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #ffffff; }
+.shot:hover .shot-play { opacity: 1; }
+.shot.playing .shot-play { opacity: 0; }
+.shot figcaption { margin-top: 10px; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--c-title); transition: color 0.25s; }
+.shot:hover figcaption { color: var(--c-brand); }
+
+/* 五组界面各自配色：五种合金镀层 —— 蓝钢 / 钛青 / 紫钢 / 香槟金 / 玫瑰金 */
+/* --mt-d 暗部  --mt-m 中性  --mt-h 主高光  --mt-h2 副高光  --mt-glow 悬停光晕 */
+.shot-g0 { --mt-d: #16202e; --mt-m: #3d5679; --mt-h: #b7d0f2; --mt-h2: #5c7ea8; --mt-glow: rgba(96,156,255,0.40); }
+.shot-g1 { --mt-d: #13241f; --mt-m: #2f6b5f; --mt-h: #b6ecdc; --mt-h2: #4f9a88; --mt-glow: rgba(52,199,166,0.38); }
+.shot-g2 { --mt-d: #1d1a2c; --mt-m: #4a3f7a; --mt-h: #cbc1ff; --mt-h2: #7768ad; --mt-glow: rgba(158,128,255,0.40); }
+.shot-g3 { --mt-d: #241d12; --mt-m: #7a5c2e; --mt-h: #f0d9a8; --mt-h2: #a9863f; --mt-glow: rgba(255,196,120,0.38); }
+.shot-g4 { --mt-d: #2a1720; --mt-m: #7c3f55; --mt-h: #ffd7e2; --mt-h2: #b0617a; --mt-glow: rgba(255,110,158,0.38); }
+
+/* ========== 下载区 ========== */
+.download-card {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 28px; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--c-surface-3), var(--c-surface) 60%, var(--c-surface-2));
+  border: 1px solid var(--c-line-strong); border-radius: 18px; padding: 36px 40px;
+  position: relative; overflow: hidden;
+}
+.download-card::after {
+  content: '';
+  position: absolute; right: -60px; top: -60px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,142,247,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.download-info { flex: 1; min-width: 0; }
+.download-info h3 { font-size: 26px; color: var(--c-title); margin-bottom: 8px; font-weight: 800; }
+.download-info .ver {
+  display: inline-block; font-size: 13px; font-weight: 700;
+  color: var(--c-brand); background: var(--c-chip); border-radius: 6px;
+  padding: 4px 12px; margin-bottom: 12px;
+}
+.download-info p { font-size: 14px; color: var(--c-sub); }
+.dl-meta { font-size: 12.5px; color: var(--c-sub); opacity: 0.8; margin-top: 8px; letter-spacing: 0.2px; }
+.dl-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #4f9a88; margin-right: 6px; vertical-align: 1px; }
+.dl-src { font-size: 11.5px; color: var(--c-sub); opacity: 0.6; }
+.update-list { margin-top: 24px; border-top: 1px solid var(--c-line); padding-top: 22px; }
+.update-list h4 { font-size: 16px; color: var(--c-title); margin-bottom: 12px; font-weight: 700; }
+.update-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--c-brand); text-decoration: none; border-bottom: 1px dashed var(--c-line-strong); padding-bottom: 2px; transition: border-color 0.2s, opacity 0.2s; }
+.update-more:hover { border-color: var(--c-brand); opacity: 0.85; }
+
+/* ========== FAQ ========== */
+.faq-item {
+  border: 1px solid var(--c-line); border-radius: 14px;
+  margin-bottom: 14px; background: var(--c-surface); overflow: hidden;
+  transition: border-color 0.25s;
+}
+.faq-item[open] { border-color: var(--c-line-strong); box-shadow: 0 6px 20px rgba(59,130,246,0.08); }
+.faq-item summary {
+  list-style: none; cursor: pointer; padding: 20px 22px;
+  font-size: 16px; font-weight: 600; color: var(--c-title);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '+'; font-size: 22px; font-weight: 300; color: var(--c-brand);
+  transition: transform 0.2s; flex-shrink: 0;
+}
+.faq-item[open] summary::after { content: '−'; }
+.faq-item .faq-body { padding: 0 22px 18px; font-size: 14px; color: var(--c-sub); line-height: 1.9; }
+#faq .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: start; }
+#faq .faq-grid .faq-item { margin-bottom: 0; }
+
+/* ========== 尾页 ========== */
+.end_page {
+  margin-top: 40px; text-align: center; padding: 64px clamp(40px, 7vw, 128px);
+  background:
+    radial-gradient(ellipse 55% 70% at 82% 25%, rgba(124,169,139,0.35) 0%, transparent 60%),
+    linear-gradient(135deg, #0c1a14 0%, #1f3d2f 50%, #4a7a5e 100%);
+  color: #ffffff; border-radius: 0;
+  box-shadow: 0 20px 60px rgba(10,22,38,0.35);
+  position: relative; overflow: hidden;
+}
+.end_page h1 { font-size: 40px; font-weight: 800; margin-bottom: 14px; letter-spacing: 2px; }
+.end_page .sub { font-size: 16px; color: rgba(255,255,255,0.8); letter-spacing: 4px; margin-bottom: 30px; }
+.end_page .hero-btns { justify-content: center; }
+.footer-meta {
+  margin-top: 30px; padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.25);
+  font-size: 12px; color: rgba(255,255,255,0.6); line-height: 2;
+}
+
+/* ========== 返回顶部 ========== */
+.back-to-top {
+  position: fixed; bottom: 32px; right: 32px;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: none; background: var(--c-acc-a); color: #fff;
+  font-size: 19px; cursor: pointer; opacity: 0;
+  visibility: hidden; transition: opacity 0.3s, visibility 0.3s, background 0.2s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 9999;
+}
+.back-to-top:hover { background: var(--c-brand); }
+.back-to-top.visible { opacity: 1; visibility: visible; }
+
+/* ========== 日夜切换按钮 ========== */
+.theme-toggle {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--c-line); background: var(--c-chip); color: var(--c-brand);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.22s, box-shadow 0.22s, background 0.22s; flex-shrink: 0;
+}
+.theme-toggle:hover { border-color: var(--c-brand); box-shadow: 0 4px 12px rgba(59,130,246,0.25); }
+
+/* ========== 全站统一系统字体：微软雅黑 / 苹方 ========== */
+
+/* ========== 响应式 ========== */
+@media screen and (max-width: 1024px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .stat-grid { grid-template-columns: repeat(3, 1fr); }
+  .video-wrap { flex-direction: column; }
+  .hero { flex-direction: column; text-align: center; padding: 56px 36px; }
+  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-btns { justify-content: center; }
+  .hero h1 { font-size: 46px; }
+  .hero-stage .fc-1 { left: -20px; }
+  .hero-stage .fc-2 { right: -16px; }
+}
+@media screen and (max-width: 600px) {
+  .hero-phone-frame { width: 280px; }
+  .section { padding: 36px 20px; }
+  .hero { padding: 48px 20px; }
+  .end_page { padding: 48px 20px; }
+  .nav { padding: 14px 18px; }
+  .grid-3, .grid-4, .stat-grid { grid-template-columns: 1fr; }
+  #faq .faq-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 36px; }
+  .hero-slogan { font-size: 17px; }
+  .end_page h1 { font-size: 30px; }
+  .nav-links { gap: 16px; }
+  .section-head h2 { font-size: 28px; }
+  .download-card { flex-direction: column; align-items: stretch; padding: 26px 22px; gap: 18px; }
+  .download-info { width: 100%; }
+  .download-info h3 { font-size: 22px; }
+  .download-info p { font-size: 13.5px; line-height: 1.8; }
+  #dlBtn { width: 100%; justify-content: center; padding: 14px 20px; }
+  .update-list { margin-top: 20px; }
+  .update-list h4 { font-size: 15px; }
+  .update-list li { font-size: 13.5px; line-height: 1.9; }
+}
+@media print {
+  body { padding: 0 !important; margin: 0 !important; background: #f4f7fb; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  /* 打印永远用日间配色 */
+  body.night { --c-text:#37423a; --c-title:#1f2a24; --c-sub:#67756a; --c-brand:#3f6a52; --c-line:#e5e4da; --c-line-strong:#d0d2c2; --c-surface:#fffcf5; --c-surface-2:#f8f6ee; --c-surface-3:#f0efe3; --c-chip:#e7efe5; --c-acc-a:#355440; --c-acc-b:#7ca98b; --c-fade:#fffcf5; color:#37423a; background:#f7f6f0; }
+  body::before { display: none; }
+  .nav, .back-to-top { display: none; }
+  .gallery-track { overflow: visible; flex-wrap: wrap; }
+  .section, .hero, .end_page { box-shadow: none; page-break-inside: avoid; }
+  .g-item { flex: 0 0 30%; }
+}
+</style>
+</head>
+<body class="mode-deck" data-palette="ink-blue">
+
+<!-- ===== 顶部导航 ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home">
+      <span class="logo-badge"><img src="icon.png" alt="静心音乐"></span>
+    静心音乐
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">首页</a></li>
+      <li><a href="#showcase">光影速览</a></li>
+      <li><a href="#features">功能特性</a></li>
+      <li><a href="#gallery">界面一览</a></li>
+      <li><a href="#download">下载</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul>
+    <span class="nav-tools" style="display:flex;align-items:center;gap:10px;">
+      <button class="theme-toggle" id="themeToggle" aria-label="切换夜间 / 日间配色" title="切换夜间 / 日间配色">
+        <svg class="tt-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="tt-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/></svg>
+      </button>
+      <span class="nav-version" id="navVersion">v1.0.9.9</span>
+    </span>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="title hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">ANDROID 音乐播放器 · 车机友好 · 开源免费</span>
+    <h1>静心音乐</h1>
+    <div class="hero-slogan">心 静 ，音 自 清</div>
+    <p class="hero-desc">为车机与日常聆听设计的 Android 音乐播放器——本地音乐、B站音乐、WebDAV 云端、天翼云盘、全球电台，无后端、无广告、无追踪、2.6M，小身材，大容量。</p>
+    <p class="hero-note">完全通过 AI 对话生成，作者不看代码，只对话。</p>
+    <div class="hero-btns">
+      <a class="btn btn-solid" href="#download">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 APK
+      </a>
+      <a class="btn btn-ghost" href="#showcase">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="#ffffff" stroke="none"/></svg>
+        观看宣传视频
+      </a>
+    </div>
+  </div>
+  <div class="hero-stage">
+    <div class="glow"></div>
+    <svg class="float-card fc-1" width="88" height="88" viewBox="0 0 88 88"><defs><linearGradient id="fc1g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6fae85"/><stop offset="100%" stop-color="#2c4a3a"/></linearGradient></defs><rect width="88" height="88" rx="14" fill="url(#fc1g)"/><circle cx="44" cy="44" r="15" fill="#ffffff" fill-opacity="0.25"/><circle cx="44" cy="44" r="5" fill="#ffffff" fill-opacity="0.7"/></svg>
+    <svg class="float-card fc-2" width="76" height="76" viewBox="0 0 76 76"><defs><linearGradient id="fc2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#77b48a"/><stop offset="100%" stop-color="#0c1a14"/></linearGradient></defs><rect width="76" height="76" rx="12" fill="url(#fc2g)"/><path d="M30 24 v28 a14 14 0 1 0 9.5-13.2" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="38" r="5" fill="#ffffff" fill-opacity="0.75"/></svg>
+    <div class="hero-phone-frame">
+      <div class="hero-phone-screen">
+        <div class="phone-poster">
+          <svg viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="coverG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4f8ef7"/><stop offset="100%" stop-color="#1e3a5f"/>
+        </linearGradient>
+        <linearGradient id="specG" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#c9d6f3"/><stop offset="100%" stop-color="#4f8ef7"/>
+        </linearGradient>
+      </defs>
+      <rect x="6" y="4" width="288" height="592" rx="42" fill="#0a1626"/>
+      <rect x="18" y="16" width="264" height="568" rx="32" fill="#0f1e33"/>
+      <rect x="128" y="28" width="44" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+      <rect x="70" y="58" width="160" height="160" rx="18" fill="url(#coverG)"/>
+      <circle cx="150" cy="138" r="26" fill="#ffffff" fill-opacity="0.22"/>
+      <path d="M138 126 v24 a12 12 0 1 1 8.2 11.4" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="150" cy="138" r="4" fill="#ffffff" fill-opacity="0.85"/>
+      <text x="150" y="254" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff" font-family="Microsoft YaHei, sans-serif">晚风心里吹</text>
+      <text x="150" y="274" text-anchor="middle" font-size="11" fill="#8fa3bd" font-family="Microsoft YaHei, sans-serif">谭咏麟</text>
+      <text x="150" y="310" text-anchor="middle" font-size="14" font-weight="700" fill="#7fa8f5" font-family="Microsoft YaHei, sans-serif">晚风吹来 心也渐渐安静</text>
+      <text x="150" y="332" text-anchor="middle" font-size="12" fill="#8fa3bd" fill-opacity="0.7" font-family="Microsoft YaHei, sans-serif">听见自己 最温柔的声音</text>
+      <rect x="46" y="356" width="208" height="4" rx="2" fill="rgba(255,255,255,0.18)"/>
+      <rect x="46" y="356" width="126" height="4" rx="2" fill="#4f8ef7"/>
+      <text x="46" y="378" font-size="10" fill="#8fa3bd" font-family="Microsoft YaHei, sans-serif">02:41</text>
+      <text x="254" y="378" text-anchor="end" font-size="10" fill="#8fa3bd" font-family="Microsoft YaHei, sans-serif">04:12</text>
+      <circle cx="112" cy="412" r="17" fill="rgba(79,142,247,0.2)"/>
+      <path d="M106 403 v18 l14 -9 z" fill="#c9d6f3"/>
+      <circle cx="150" cy="412" r="21" fill="#4f8ef7"/>
+      <path d="M143 401 v22 l17 -11 z" fill="#ffffff"/>
+      <circle cx="188" cy="412" r="17" fill="rgba(79,142,247,0.2)"/>
+      <path d="M192 403 v18 l-14 -9 z" fill="#c9d6f3"/>
+      <rect x="58" y="448" width="10" height="26" rx="4" fill="url(#specG)" opacity="0.55"/>
+      <rect x="74" y="438" width="10" height="36" rx="4" fill="url(#specG)" opacity="0.75"/>
+      <rect x="90" y="452" width="10" height="22" rx="4" fill="url(#specG)" opacity="0.55"/>
+      <rect x="106" y="432" width="10" height="42" rx="4" fill="url(#specG)"/>
+      <rect x="122" y="446" width="10" height="28" rx="4" fill="url(#specG)" opacity="0.65"/>
+      <rect x="138" y="436" width="10" height="38" rx="4" fill="url(#specG)" opacity="0.8"/>
+      <rect x="154" y="450" width="10" height="24" rx="4" fill="url(#specG)" opacity="0.55"/>
+      <rect x="170" y="434" width="10" height="40" rx="4" fill="url(#specG)" opacity="0.75"/>
+      <rect x="186" y="448" width="10" height="26" rx="4" fill="url(#specG)" opacity="0.55"/>
+      <rect x="202" y="440" width="10" height="34" rx="4" fill="url(#specG)" opacity="0.7"/>
+      <rect x="218" y="450" width="10" height="24" rx="4" fill="url(#specG)" opacity="0.55"/>
+      <rect x="234" y="444" width="10" height="30" rx="4" fill="url(#specG)" opacity="0.65"/>
+      <text x="150" y="512" text-anchor="middle" font-size="11" fill="#8fa3bd" font-family="Microsoft YaHei, sans-serif">封面取色 · 前景跟随封面 · 日夜自动切换</text>
+      <rect x="46" y="548" width="208" height="20" rx="10" fill="rgba(79,142,247,0.25)"/>
+      <text x="150" y="562" text-anchor="middle" font-size="10" fill="#c9d6f3" font-family="Microsoft YaHei, sans-serif">静心音乐 · 心静，音自清</text>
+          </svg>
+        </div>
+        <video muted loop playsinline preload="none" poster="video/promo-vertical.png" data-src="video/promo-vertical.mp4" aria-label="竖屏界面演示视频，点击播放"></video>
+        <span class="hero-play" aria-hidden="true"></span>
+        <button class="hero-sound" id="heroSound" type="button" aria-label="开启声音" aria-pressed="false" title="开启 / 关闭声音">
+          <svg class="hs-off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <svg class="hs-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hero-phone-cap">竖向界面演示 · 点击屏幕播放 · 右下角按钮开启声音</div>
+  </div>
+</section>
+
+<!-- ===== 跑马灯 ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">经典</span>
+    <span class="marquee-item">沉浸</span>
+    <span class="marquee-item">唱机</span>
+    <span class="marquee-item">轮播</span>
+    <span class="marquee-item">拼贴</span>
+    <span class="marquee-item">画廊</span>
+    <span class="marquee-item">星空电台</span>
+    <span class="marquee-item">四种音源</span>
+    <span class="marquee-item">七种背景</span>
+    <span class="marquee-item">八种歌词动效</span>
+    <span class="marquee-item">十一种频谱</span>
+    <span class="marquee-item">WebDAV 云端</span>
+    <span class="marquee-item">天翼云盘</span>
+    <span class="marquee-item">阿里云盘</span>
+    <span class="marquee-item">百度网盘</span>
+    <span class="marquee-item">B站音源</span>
+    <span class="marquee-item">163 台电台</span>
+    <span class="marquee-item">无广告</span>
+    <span class="marquee-item">无追踪</span>
+    <span class="marquee-item">离线优先</span>
+    <span class="marquee-item">AGPL-3.0 开源</span>
+    <span class="marquee-item">经典</span>
+    <span class="marquee-item">沉浸</span>
+    <span class="marquee-item">唱机</span>
+    <span class="marquee-item">轮播</span>
+    <span class="marquee-item">拼贴</span>
+    <span class="marquee-item">画廊</span>
+    <span class="marquee-item">星空电台</span>
+    <span class="marquee-item">四种音源</span>
+    <span class="marquee-item">七种背景</span>
+    <span class="marquee-item">八种歌词动效</span>
+    <span class="marquee-item">十一种频谱</span>
+    <span class="marquee-item">WebDAV 云端</span>
+    <span class="marquee-item">天翼云盘</span>
+    <span class="marquee-item">阿里云盘</span>
+    <span class="marquee-item">百度网盘</span>
+    <span class="marquee-item">B站音源</span>
+    <span class="marquee-item">163 台电台</span>
+    <span class="marquee-item">无广告</span>
+    <span class="marquee-item">无追踪</span>
+    <span class="marquee-item">离线优先</span>
+    <span class="marquee-item">AGPL-3.0 开源</span>
+  </div>
+</div>
+
+<!-- ===== 数据条 ===== -->
+<section class="section">
+  <div class="stat-grid">
+    <div class="stat"><div class="num" data-target="4">4</div><div class="label">音源接入</div></div>
+    <div class="stat"><div class="num" data-target="7">7</div><div class="label">播放背景</div></div>
+    <div class="stat"><div class="num" data-target="6">6</div><div class="label">播放风格</div></div>
+    <div class="stat"><div class="num" data-target="8">8</div><div class="label">歌词动效</div></div>
+    <div class="stat"><div class="num" data-target="11">11</div><div class="label">频谱样式</div></div>
+    <div class="stat"><div class="num" data-target="5.1" data-decimals="1" data-suffix="+">5.1+</div><div class="label">系统适配</div></div>
+    <div class="stat"><div class="num" data-target="2.6" data-decimals="1" data-suffix="M">2.6M</div><div class="label">安装体积</div></div>
+  </div>
+</section>
+
+<!-- ===== 视频宣传位 ===== -->
+<section class="section" id="showcase">
+  <div class="section-head">
+    <span class="tag">VIDEO SHOWCASE</span>
+    <h2 class="heading">光影速览，先睹为快</h2>
+    <p>一段视频看懂静心音乐：从本地到云盘，从音乐到电台，从风格到背景，从频谱到动效......</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="video-wrap">
+    <div class="video-stage">
+      <div class="car-frame">
+        <div class="video-shell">
+          <!-- 宣传视频：点击才加载播放，封面为自动抽取的首帧 PNG -->
+          <div class="video-poster">
+            <img class="vp-img" src="video/promo.png" alt="静心音乐界面演示视频封面" loading="lazy">
+            <svg class="vp-badge" width="96" height="96" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="34" fill="#4f8ef7"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+              <polygon points="52,44 80,60 52,76" fill="#ffffff"/>
+            </svg>
+            <div class="vp-note">点击播放 · 静心音乐界面演示</div>
+          </div>
+          <video playsinline preload="none" data-src="video/promo.mp4" aria-label="宣传视频，点击播放"></video>
+          <div class="video-hint">宣传视频位 · 点击画面开始播放</div>
+        </div>
+        <div class="frame-bottom"></div>
+      </div>
+    </div>
+    <div class="video-side">
+      <h3>为什么值得一看</h3>
+      <ul class="vlist">
+        <li>六种播放风格完整演示：经典倒影、沉浸光晕、唱机唱臂、轮播封面流、拼贴墙与 3D 画廊</li>
+        <li>八种歌词动效逐字点亮：流光、时计、心象、倾诉、云阶、浮名、镜台、星空</li>
+        <li>11 种频谱样式随乐而动，颜色跟随封面双色插值自动渐变</li>
+        <li>7 种播放背景：默认、双色、烟雾、极光、星空、月夜、深海</li>
+        <li>车机实景：悬浮窗、日夜主题跟随、开机自启动与外部播放控制</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 核心功能 ===== -->
+<section class="section" id="features">
+  <div class="section-head">
+    <span class="tag">KEY FEATURES</span>
+    <h2 class="heading">十个维度，一场完整的聆听</h2>
+    <p>音源、背景、风格、歌词、频谱、适配——静心音乐的能力版图，一块块拼起来就是完整的播放器。</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="grid-3">
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      </div>
+      <h3>音源接入 · 4 种</h3>
+      <p>本地音乐、B站音源、云盘（WebDAV / 天翼云盘 / 阿里云盘 / 百度网盘扫码直连）、163 台网络电台——一个播放器装下所有想听的歌。</p>
+    </div>
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
+      </div>
+      <h3>播放背景 · 7 种</h3>
+      <p>默认、双色、烟雾、极光、星空、月夜、深海七种播放页背景，着色器实时渲染，底色跟随封面取色流动，夜里看歌像看风景。</p>
+    </div>
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </div>
+      <h3>播放风格 · 6 种</h3>
+      <p>经典、沉浸、唱机、轮播、拼贴、画廊——从圆形旋转封面到 3D 封面墙，切歌即换一种心境。</p>
+    </div>
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
+      </div>
+      <h3>歌词动效 · 8 种</h3>
+      <p>流光、时计、心象、倾诉、云阶、浮名、镜台、星空，KRC 逐字时间驱动，长按歌词进入动效舞台。</p>
+    </div>
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="13"/></svg>
+      </div>
+      <h3>频谱样式 · 11 种</h3>
+      <p>柱状、酷狗、AI 语音、波形柱、扩散圆环、波浪圆环、竖条、圆点、波浪线、渐变柱状、经典圆环，颜色跟随封面双色插值。</p>
+    </div>
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      </div>
+      <h3>歌词搜索</h3>
+      <p>播放页一键多源搜索：酷狗 20 条 + 网易云 10 条，按时长匹配排序并标记最佳结果，LRC 与 KRC 逐字歌词都能找到。</p>
+    </div>
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6M9 20V8M14 20v-9M19 20V5"/><circle cx="4" cy="9" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="14" cy="7" r="2"/><circle cx="19" cy="2.5" r="2"/><path d="M6 9.5a2 2 0 0 1 2.2-1.2M11 6.8a2 2 0 0 1 2.1.4"/></svg>
+      </div>
+      <h3>音效调整</h3>
+      <p>自研 Media3 软件音效：5 段 biquad 级联滤波，7 预设（人声/流行/摇滚/古典/低音增强/全景环绕），峰值 ±9dB，绕开车机厂商 EQ 兼容性问题。</p>
+    </div>
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l12-3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg>
+      </div>
+      <h3>歌单管理</h3>
+      <p>收藏与自建歌单：新建、重命名、删除、搜索过滤、曲目排序与移出；长按歌曲添加到歌单，末级目录长按建歌单或加入已有歌单。</p>
+    </div>
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M7 10l3 2-3 2v-4z" fill="#2563eb" stroke="none"/><line x1="13" y1="10" x2="18" y2="10"/><line x1="13" y1="13" x2="16" y2="13"/></svg>
+      </div>
+      <h3>乐酷适配</h3>
+      <p>乐酷官方音乐软件：乐酷悬浮区域嵌入完整播放页、可拖动调大小；乐酷歌词同步显示；乐酷昼夜主题跟随自动切换。</p>
+    </div>
+    <div class="card fcard">
+      <div class="ficon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+      </div>
+      <h3>系统适配 · Android 5.1+</h3>
+      <p>Android 5.1 到 16 全版本适配：低配车机内存优化、悬浮窗、日夜主题跟随高德广播、开机自启动，老车机也能流畅跑。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 界面一览（分维度横向展示） ===== -->
+<section class="section gallery-section" id="gallery">
+  <div class="section-head">
+    <span class="tag">GALLERY</span>
+    <h2 class="heading">界面一览，按维度逛一圈</h2>
+    <p>音源、背景、风格、歌词动效、频谱五个维度分块展示，全部支持动态演示：鼠标悬停即播放、移开即停；演示视频按截图同名存放于 shots 文件夹，未补视频的槽位自动回落为同名静态截图。</p>
+    <div class="accent-line"></div>
+  </div>
+
+  <div class="shot-group shot-g0">
+    <div class="shot-group-head">
+      <div>
+        <h3 class="shot-title">音源接入 · 音乐电台，想听就听</h3>
+        <p class="shot-desc">本地 · B站 · 云盘 · 电台，共 4 种</p>
+      </div>
+      <div class="shot-nav">
+        <button class="s-arrow s-prev" aria-label="向左滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="s-arrow s-next" aria-label="向右滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+    <div class="shot-track">
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>本地音乐 · 待补视频</span><span class="shot-ph-file">shots/source-local.webm</span></span>
+          <img class="shot-i" src="shots/source-local.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/source-local.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>本地音乐</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>B站音源 · 待补视频</span><span class="shot-ph-file">shots/source-bilibili.webm</span></span>
+          <img class="shot-i" src="shots/source-bilibili.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/source-bilibili.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>B站音源</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>云盘音源 · 待补视频</span><span class="shot-ph-file">shots/source-cloud.webm</span></span>
+          <img class="shot-i" src="shots/source-cloud.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/source-cloud.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>云盘音源</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>网络电台 · 待补视频</span><span class="shot-ph-file">shots/source-radio.webm</span></span>
+          <img class="shot-i" src="shots/source-radio.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/source-radio.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>网络电台</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="shot-group shot-g1">
+    <div class="shot-group-head">
+      <div>
+        <h3 class="shot-title">播放背景 · 夜里听歌，像看风景</h3>
+        <p class="shot-desc">默认 · 双色 · 烟雾 · 极光 · 星空 · 月夜 · 深海，共 7 种</p>
+      </div>
+      <div class="shot-nav">
+        <button class="s-arrow s-prev" aria-label="向左滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="s-arrow s-next" aria-label="向右滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+    <div class="shot-track">
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>默认 · 待补视频</span><span class="shot-ph-file">shots/bg-default.webm</span></span>
+          <img class="shot-i" src="shots/bg-default.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-default.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>默认</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>双色 · 待补视频</span><span class="shot-ph-file">shots/bg-duo.webm</span></span>
+          <img class="shot-i" src="shots/bg-duo.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-duo.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>双色</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>烟雾 · 待补视频</span><span class="shot-ph-file">shots/bg-smoke.webm</span></span>
+          <img class="shot-i" src="shots/bg-smoke.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-smoke.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>烟雾</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>极光 · 待补视频</span><span class="shot-ph-file">shots/bg-aurora.webm</span></span>
+          <img class="shot-i" src="shots/bg-aurora.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-aurora.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>极光</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>星空 · 待补视频</span><span class="shot-ph-file">shots/bg-starry.webm</span></span>
+          <img class="shot-i" src="shots/bg-starry.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-starry.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>星空</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>月夜 · 待补视频</span><span class="shot-ph-file">shots/bg-moonlight.webm</span></span>
+          <img class="shot-i" src="shots/bg-moonlight.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-moonlight.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>月夜</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>深海 · 待补视频</span><span class="shot-ph-file">shots/bg-deepsea.webm</span></span>
+          <img class="shot-i" src="shots/bg-deepsea.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/bg-deepsea.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>深海</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="shot-group shot-g2">
+    <div class="shot-group-head">
+      <div>
+        <h3 class="shot-title">播放风格 · 六种风情，一一入眼</h3>
+        <p class="shot-desc">经典 · 沉浸 · 唱机 · 轮播 · 拼贴 · 画廊，共 6 种</p>
+      </div>
+      <div class="shot-nav">
+        <button class="s-arrow s-prev" aria-label="向左滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="s-arrow s-next" aria-label="向右滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+    <div class="shot-track">
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>经典 · 待补视频</span><span class="shot-ph-file">shots/style-classic.webm</span></span>
+          <img class="shot-i" src="shots/style-classic.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-classic.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>经典</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>沉浸 · 待补视频</span><span class="shot-ph-file">shots/style-immersive.webm</span></span>
+          <img class="shot-i" src="shots/style-immersive.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-immersive.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>沉浸</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>唱机 · 待补视频</span><span class="shot-ph-file">shots/style-vinyl.webm</span></span>
+          <img class="shot-i" src="shots/style-vinyl.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-vinyl.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>唱机</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>轮播 · 待补视频</span><span class="shot-ph-file">shots/style-carousel.webm</span></span>
+          <img class="shot-i" src="shots/style-carousel.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-carousel.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>轮播</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>拼贴 · 待补视频</span><span class="shot-ph-file">shots/style-collage.webm</span></span>
+          <img class="shot-i" src="shots/style-collage.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-collage.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>拼贴</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>画廊 · 待补视频</span><span class="shot-ph-file">shots/style-gallery.webm</span></span>
+          <img class="shot-i" src="shots/style-gallery.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/style-gallery.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>画廊</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="shot-group shot-g3">
+    <div class="shot-group-head">
+      <div>
+        <h3 class="shot-title">歌词动效 · 词句起舞，唱进心里</h3>
+        <p class="shot-desc">流光 · 时计 · 心象 · 倾诉 · 云阶 · 浮名 · 镜台 · 星空，共 8 种</p>
+      </div>
+      <div class="shot-nav">
+        <button class="s-arrow s-prev" aria-label="向左滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="s-arrow s-next" aria-label="向右滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+    <div class="shot-track">
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>流光 · 待补视频</span><span class="shot-ph-file">shots/lyric-glow.webm</span></span>
+          <img class="shot-i" src="shots/lyric-glow.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-glow.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>流光</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>时计 · 待补视频</span><span class="shot-ph-file">shots/lyric-pendolo.webm</span></span>
+          <img class="shot-i" src="shots/lyric-pendolo.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-pendolo.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>时计</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>心象 · 待补视频</span><span class="shot-ph-file">shots/lyric-cadenza.webm</span></span>
+          <img class="shot-i" src="shots/lyric-cadenza.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-cadenza.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>心象</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>倾诉 · 待补视频</span><span class="shot-ph-file">shots/lyric-tilt.webm</span></span>
+          <img class="shot-i" src="shots/lyric-tilt.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-tilt.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>倾诉</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>云阶 · 待补视频</span><span class="shot-ph-file">shots/lyric-partita.webm</span></span>
+          <img class="shot-i" src="shots/lyric-partita.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-partita.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>云阶</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>浮名 · 待补视频</span><span class="shot-ph-file">shots/lyric-fume.webm</span></span>
+          <img class="shot-i" src="shots/lyric-fume.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-fume.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>浮名</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>镜台 · 待补视频</span><span class="shot-ph-file">shots/lyric-diorama.webm</span></span>
+          <img class="shot-i" src="shots/lyric-diorama.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-diorama.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>镜台</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>星空 · 待补视频</span><span class="shot-ph-file">shots/lyric-starfield.webm</span></span>
+          <img class="shot-i" src="shots/lyric-starfield.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/lyric-starfield.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>星空</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="shot-group shot-g4">
+    <div class="shot-group-head">
+      <div>
+        <h3 class="shot-title">频谱样式 · 声波起伏，皆是风景</h3>
+        <p class="shot-desc">柱状 · 酷狗 · AI 语音 · 波形柱 · 扩散圆环 · 波浪圆环 · 竖条 · 圆点 · 波浪线 · 渐变柱状 · 经典圆环，共 11 种</p>
+      </div>
+      <div class="shot-nav">
+        <button class="s-arrow s-prev" aria-label="向左滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="s-arrow s-next" aria-label="向右滚动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+    <div class="shot-track">
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>柱状 · 待补视频</span><span class="shot-ph-file">shots/spec-bars.webm</span></span>
+          <img class="shot-i" src="shots/spec-bars.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-bars.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>柱状</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>酷狗柱状 · 待补视频</span><span class="shot-ph-file">shots/spec-kugou.webm</span></span>
+          <img class="shot-i" src="shots/spec-kugou.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-kugou.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>酷狗柱状</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>AI 语音 · 待补视频</span><span class="shot-ph-file">shots/spec-aivoice.webm</span></span>
+          <img class="shot-i" src="shots/spec-aivoice.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-aivoice.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>AI 语音</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>波形柱 · 待补视频</span><span class="shot-ph-file">shots/spec-waveform.webm</span></span>
+          <img class="shot-i" src="shots/spec-waveform.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-waveform.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>波形柱</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>扩散圆环 · 待补视频</span><span class="shot-ph-file">shots/spec-ripple.webm</span></span>
+          <img class="shot-i" src="shots/spec-ripple.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-ripple.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>扩散圆环</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>波浪圆环 · 待补视频</span><span class="shot-ph-file">shots/spec-wavering.webm</span></span>
+          <img class="shot-i" src="shots/spec-wavering.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-wavering.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>波浪圆环</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>竖条 · 待补视频</span><span class="shot-ph-file">shots/spec-vbars.webm</span></span>
+          <img class="shot-i" src="shots/spec-vbars.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-vbars.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>竖条</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>圆点 · 待补视频</span><span class="shot-ph-file">shots/spec-dots.webm</span></span>
+          <img class="shot-i" src="shots/spec-dots.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-dots.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>圆点</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>波浪线 · 待补视频</span><span class="shot-ph-file">shots/spec-waveline.webm</span></span>
+          <img class="shot-i" src="shots/spec-waveline.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-waveline.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>波浪线</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>渐变柱状 · 待补视频</span><span class="shot-ph-file">shots/spec-gradient.webm</span></span>
+          <img class="shot-i" src="shots/spec-gradient.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-gradient.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>渐变柱状</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <div class="shot-zoom"><span class="shot-ph"><span>经典圆环 · 待补视频</span><span class="shot-ph-file">shots/spec-ring.webm</span></span>
+          <img class="shot-i" src="shots/spec-ring.png" alt="" loading="lazy"><span class="shot-play"></span><video class="shot-v" data-src="shots/spec-ring.webm" muted loop playsinline preload="none"></video></div><div class="shot-bright"></div></div>
+        <figcaption>经典圆环</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 下载区 ===== -->
+<section class="section" id="download">
+  <div class="section-head">
+    <span class="tag">DOWNLOAD</span>
+    <h2 class="heading">立即下载，静心聆听</h2>
+    <p>开源免费，AGPL-3.0 协议，任何人可以自由使用、修改与分发，使用者同样需要开源代码。</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="download-card">
+    <div class="download-info">
+      <span class="ver" id="dlVersion">v1.0.9.9 · versionCode 1099</span>
+      <h3>静心音乐 TclawPlay</h3>
+      <p>适用于 Android 5.1 及以上系统，手机 / 车机 / 电视盒子通用；无广告、无追踪、离线优先。</p>
+      <p class="dl-meta" id="dlMeta"><span class="dl-dot"></span>版本信息随发行版自动同步</p>
+    </div>
+    <div>
+      <a class="btn btn-solid" id="dlBtn" href="https://gitee.com/dandingjx/jingxin-music/releases" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#2c4a3a,#6fae85);color:#ffffff;box-shadow:0 6px 24px rgba(77,133,103,0.4);">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="dlBtnText">前往 Gitee 下载</span>
+      </a>
+    </div>
+  </div>
+  <div class="update-list">
+    <h4 id="dlUpdateTitle">v1.0.9.9 更新要点（2026-12）</h4>
+    <ul class="list" id="dlUpdateList" style="padding-left:22px;line-height:2.1;">
+      <li>新增画廊播放风格：3D 封面墙，轨道式非等距槽位排布、中心吸附、两侧绕 Y 轴叠压透视，封面带倒影</li>
+      <li>轮播封面流改用画廊同款滑动机制，封面加倒影，切歌平滑滚动</li>
+      <li>播放页改版：移除顶栏，六键改为左缘竖排侧栏，点屏唤出、静置淡出</li>
+        <li>经典页封面加圆形镜像倒影，随封面旋转；歌词与歌名大小横竖分档可调</li>
+    </ul>
+    <a class="update-more" id="updateMore" href="https://gitee.com/dandingjx/jingxin-music/releases" target="_blank" rel="noopener">查看完整更新记录
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <div class="section-head">
+    <span class="tag">FAQ</span>
+    <h2 class="heading">常见问题</h2>
+    <p>快速找到答案；更具体的兼容性与使用问题，欢迎到仓库交流。</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="faq-grid">
+  <details class="faq-item">
+    <summary>支持哪些音源？</summary>
+    <div class="faq-body">本地音乐（U 盘 / 内部存储 / SD 卡）、WebDAV 云端挂载、B站音源、天翼云盘、阿里云盘、百度网盘，以及内置 163 台网络电台。网盘支持扫码登录，目录浏览、播放、歌单、收藏、封面全链路打通。</div>
+  </details>
+  <details class="faq-item">
+    <summary>能在车机上用吗？</summary>
+    <div class="faq-body">可以。项目从第一天起就为车机打磨：Android 5.1 到 Android 16 全版本适配，低配车机内存优化，悬浮窗支持乐酷桌面等第三方启动器，日夜主题可跟随高德车机版广播自动切换，还支持开机自启动与独立悬浮窗。</div>
+  </details>
+  <details class="faq-item">
+    <summary>为什么没有广告？</summary>
+    <div class="faq-body">无广告、无追踪、离线优先是设计底线。所有功能本地完成，云端仅在你主动配置音源时使用；应用不申请与播放无关的网络与身份权限。</div>
+  </details>
+  <details class="faq-item">
+    <summary>支持哪些歌词格式？</summary>
+    <div class="faq-body">LRC 与 KRC（逐字时间驱动），字级 LRC 逐字识别；支持读取内嵌歌词（MP3 USLT/SYLT、M4A ©lyr、FLAC LYRICS 标签）；在线歌词多源搜索（酷狗 20 条 + 网易云 10 条），时长匹配排序并标记最佳结果。</div>
+  </details>
+  <details class="faq-item">
+    <summary>频谱动效会不会很耗电？</summary>
+    <div class="faq-body">频谱基于系统 Visualizer，AudioRecord 仅作兜底；动效页统一星空背景，低配车机已做双缓冲复用与软层合成移除优化，悬浮窗频谱样式与歌词配色跟随播放页设置，用完即走不驻留。</div>
+  </details>
+  <details class="faq-item">
+    <summary>许可证与衍生声明？</summary>
+    <div class="faq-body">项目整体采用 AGPL-3.0：七种歌词动效（流光/时计/心象/倾诉/云阶/浮名/镜台）为 FOLIA 项目衍生实现，频谱部分样式移植自 SpectrumForAndroid，分发时保留本声明及版权信息并致谢原作者。</div>
+  </details>
+  </div>
+</section>
+
+<!-- ===== 尾页 ===== -->
+<section class="title end_page">
+  <h1>心静，音自清</h1>
+  <p class="sub">静下心来，听见自己</p>
+  <div class="hero-btns">
+    <a class="btn btn-solid" href="#download">立即下载</a>
+    <a class="btn btn-ghost" href="#gallery">再逛逛界面</a>
+  </div>
+  <div class="footer-meta">
+    静心音乐 TclawPlay · AGPL-3.0 · 完全通过 AI 对话生成，作者不看代码，只对话<br>
+    仓库：gitee.com/dandingjx/jingxin-music · github.com/ddjinxin/TclawPlay<br>
+    衍生致谢：FOLIA（chthollyphile）· SpectrumForAndroid（michael007js）<br>
+    感谢中国电信 TeleAgent · 乐酷交流群：651547480
+  </div>
+</section>
+
+<button class="back-to-top" aria-label="返回顶部">↑</button>
+
+<script>
+(function(){
+  /* ===== 日夜主题切换 ===== */
+  var THEME_KEY = 'tclaw-night';
+  var themeBtn = document.getElementById('themeToggle');
+  if (themeBtn) {
+    var moonIcon = themeBtn.querySelector('.tt-moon');
+    var sunIcon = themeBtn.querySelector('.tt-sun');
+    function applyTheme(night) {
+      document.body.classList.toggle('night', night);
+      moonIcon.style.display = night ? 'none' : '';
+      sunIcon.style.display = night ? '' : 'none';
+    }
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+    applyTheme(savedTheme !== null ? savedTheme === '1'
+      : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
+    themeBtn.addEventListener('click', function () {
+      var night = !document.body.classList.contains('night');
+      applyTheme(night);
+      try { localStorage.setItem(THEME_KEY, night ? '1' : '0'); } catch (e) {}
+    });
+  }
+  /* ===== 多组横向截图轨：自动缓慢流动 + 箭头 + 拖拽 ===== */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.shot-group').forEach(function (group, gi) {
+    var track = group.querySelector('.shot-track');
+    if (!track) return;
+    /* 克隆一份内容，实现无缝循环 */
+    Array.prototype.slice.call(track.children).forEach(function (node) {
+      var clone = node.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+    var dir = (gi % 2 === 0) ? 1 : -1; /* 0/2/4 行从右向左（offset 递增），1/3 行从左向右 */
+    var SPEED = 22; /* px/s，缓慢流动 */
+    var offset = 0, half = 0;
+    function measure() {
+      half = track.scrollWidth / 2;
+      if (half > 0) {
+        offset = offset % half;
+        if (offset < 0) offset += half;
+        track.scrollLeft = offset;
+      }
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    if (dir < 0) { offset = half; track.scrollLeft = offset; }
+    var paused = false, resumeTimer = null;
+    function pause(ms) {
+      paused = true;
+      if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+      if (ms) resumeTimer = setTimeout(function () { paused = false; syncFromScroll(); }, ms);
+    }
+    function resume() {
+      if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+      paused = false;
+      syncFromScroll();
+    }
+    function syncFromScroll() { offset = track.scrollLeft; }
+    group.addEventListener('mouseenter', function () { pause(); });
+    group.addEventListener('mouseleave', function () { resume(); });
+    track.addEventListener('wheel', function () { pause(1400); setTimeout(syncFromScroll, 60); }, { passive: true });
+    track.addEventListener('touchstart', function () { pause(); }, { passive: true });
+    track.addEventListener('touchend', function () { pause(1600); }, { passive: true });
+    /* 拖拽 */
+    var down = false, sx = 0, sl = 0;
+    track.addEventListener('mousedown', function (e) {
+      down = true; pause();
+      sx = e.pageX; sl = track.scrollLeft;
+      track.classList.add('dragging');
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!down) return;
+      track.scrollLeft = sl - (e.pageX - sx);
+      offset = track.scrollLeft;
+    });
+    window.addEventListener('mouseup', function () {
+      if (down) { down = false; track.classList.remove('dragging'); pause(1800); }
+    });
+    /* 箭头 */
+    var prev = group.querySelector('.s-prev');
+    var next = group.querySelector('.s-next');
+    function stepSize() { var it = track.querySelector('.shot'); return it ? it.offsetWidth + 18 : 358; }
+    function nudge(delta) {
+      pause(2400);
+      track.scrollBy({ left: delta, behavior: 'smooth' });
+      setTimeout(syncFromScroll, 500);
+    }
+    if (prev) prev.addEventListener('click', function () { nudge(-stepSize()); });
+    if (next) next.addEventListener('click', function () { nudge(stepSize()); });
+    /* 主循环 */
+    var lastT = null;
+    function tick(t) {
+      if (lastT === null) lastT = t;
+      var dt = Math.min(0.05, (t - lastT) / 1000);
+      lastT = t;
+      if (!paused && !reduceMotion && document.visibilityState === 'visible' && half > 0) {
+        offset += dir * SPEED * dt;
+        if (offset >= half) offset -= half;
+        if (offset < 0) offset += half;
+        track.scrollLeft = offset;
+      }
+      requestAnimationFrame(tick);
+    }
+    if (!reduceMotion) requestAnimationFrame(tick);
+  });
+  /* ===== 数字滚动动画 ===== */
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var statGrid = document.querySelector('.stat-grid');
+    if (statGrid && 'IntersectionObserver' in window) {
+      var nums = statGrid.querySelectorAll('.num[data-target]');
+      var counted = false;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !counted) {
+            counted = true;
+            io.disconnect();
+            nums.forEach(function (el) {
+              var target = parseFloat(el.getAttribute('data-target')) || 0;
+              var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+              var suffix = el.getAttribute('data-suffix') || '';
+              var t0 = null;
+              var dur = 1400;
+              var step = function (now) {
+                if (!t0) t0 = now;
+                var p = Math.min(1, (now - t0) / dur);
+                var eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = (target * eased).toFixed(dec) + suffix;
+                if (p < 1) requestAnimationFrame(step);
+              };
+              requestAnimationFrame(step);
+            });
+          }
+        });
+      }, { threshold: 0.4 });
+      io.observe(statGrid);
+    }
+  }
+  /* ===== 卡片 3D 倾斜 ===== */
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.fcard').forEach(function (card) {
+      var raf = null;
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        card.classList.add('tilting');
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = null;
+          var rx = (0.5 - py) * 7;
+          var ry = (px - 0.5) * 9;
+          card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+        });
+      });
+      card.addEventListener('mouseleave', function () {
+        card.style.transform = '';
+        card.classList.remove('tilting');
+      });
+    });
+  }
+  /* ===== 截图槽：PNG 截图常驻展示，点击才加载并播放视频；悬停不再播放 ===== */
+  document.querySelectorAll('.shot').forEach(function (slot) {
+    function img() { return slot.querySelector('img.shot-i'); }
+    function vid() { return slot.querySelector('video.shot-v'); }
+    var im = img();
+    /* 截图缺失时移除，露出占位框 */
+    if (im) im.addEventListener('error', function () { if (im.parentNode) im.remove(); });
+    slot.addEventListener('click', function () {
+      var v = vid(); if (!v) return;
+      if (!v.getAttribute('src')) {
+        /* 首次点击：此刻才真正发起视频请求 */
+        v.src = v.getAttribute('data-src');
+        v.load();
+        v.setAttribute('aria-label', '界面演示视频');
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (v.paused) {
+        var p2 = v.play(); if (p2 && p2.catch) p2.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+    /* 播放中盖住截图；暂停回到截图首帧 */
+    slot.addEventListener('play', function () {
+      slot.classList.add('playing');
+      var i = img(); if (i) i.style.visibility = 'hidden';
+    }, true);
+    slot.addEventListener('pause', function () {
+      slot.classList.remove('playing');
+      var i = img(); if (i) i.style.visibility = '';
+      var v = vid(); if (v) { try { v.currentTime = 0; } catch (e) {} }
+    }, true);
+  });
+  /* ===== 宣传视频位：PNG 封面常驻，点击才加载并播放；悬停不再播放 ===== */
+  var shell = document.querySelector('.video-shell');
+  if (shell) {
+    var pv = shell.querySelector('video');
+    var poster = shell.querySelector('.video-poster');
+    var hint = shell.querySelector('.video-hint');
+    if (pv) {
+      function hidePoster() { if (poster) poster.style.display = 'none'; if (hint) hint.style.display = 'none'; }
+      shell.addEventListener('click', function () {
+        if (!pv.getAttribute('src')) {
+          /* 首次点击：此刻才真正发起视频请求 */
+          pv.src = pv.getAttribute('data-src');
+          pv.load();
+        }
+        hidePoster();
+        if (pv.paused) {
+          var p = pv.play(); if (p && p.catch) p.catch(function () {});
+        } else {
+          pv.pause();
+        }
+      });
+      pv.addEventListener('play', function () { shell.classList.add('playing'); }, true);
+      pv.addEventListener('pause', function () { shell.classList.remove('playing'); }, true);
+      /* 封面图缺失时退回占位背景 */
+      var pimg = poster && poster.querySelector('.vp-img');
+      if (pimg) pimg.addEventListener('error', function () { if (pimg.parentNode) pimg.remove(); });
+    }
+  }
+  /* ===== 最新发行版自动同步：Gitee 优先，GitHub 兜底，失败保持静态内容 ===== */
+  (function () {
+    var CACHE_KEY = 'tclaw-release-v1';
+    var TTL = 6 * 3600 * 1000;
+    var navEl = document.getElementById('navVersion');
+    var verEl = document.getElementById('dlVersion');
+    var btnEl = document.getElementById('dlBtn');
+    var btnText = document.getElementById('dlBtnText');
+    var metaEl = document.getElementById('dlMeta');
+    var titleEl = document.getElementById('dlUpdateTitle');
+    var listEl = document.getElementById('dlUpdateList');
+    if (!navEl || !verEl || !btnEl) return;
+    var baseline = (navEl.textContent || '').trim();
+
+    function vnum(s) {
+      return String(s || '').replace(/^v/i, '').split('.').map(function (n) { return parseInt(n, 10) || 0; });
+    }
+    function cmp(a, b) {
+      var A = vnum(a), B = vnum(b), n = Math.max(A.length, B.length);
+      for (var i = 0; i < n; i++) {
+        var x = A[i] || 0, y = B[i] || 0;
+        if (x !== y) return x - y;
+      }
+      return 0;
+    }
+    function fmtSize(bytes) {
+      if (!bytes) return '';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+    function normalize(j, src) {
+      if (!j || !j.tag_name) return null;
+      var apk = '', apkSize = 0;
+      (j.assets || []).forEach(function (a) {
+        var n = (a.name || '').toLowerCase();
+        if (!apk && /\.apk$/.test(n) && a.browser_download_url) {
+          apk = a.browser_download_url; apkSize = a.size || 0;
+        }
+      });
+      return {
+        tag: j.tag_name,
+        date: (j.published_at || j.created_at || '').slice(0, 10),
+        body: j.body || '',
+        apk: apk,
+        size: apkSize,
+        src: src
+      };
+    }
+    function parseBody(md) {
+      var items = [], sec = '';
+      String(md).split(/\r?\n/).forEach(function (line) {
+        var t = line.trim();
+        var h = /^#{1,6}\s+(.+)/.exec(t);
+        if (h) { sec = h[1].replace(/[`*_]/g, '').trim(); return; }
+        var b = /^(?:[-*+]|\d+\.)\s+(.+)/.exec(t);
+        if (!b) return;
+        var txt = b[1]
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+          .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+          .replace(/[`*_]{1,3}/g, '')
+          .trim();
+        if (txt) items.push(sec ? sec + ' · ' + txt : txt);
+      });
+      return items;
+    }
+    function apply(rel) {
+      if (!rel || !rel.tag) return;
+      if (cmp(rel.tag, baseline) < 0) return; /* 发行版落后于页面写死的版本时不回退 */
+      var ym = rel.date ? rel.date.slice(0, 7) : '';
+      navEl.textContent = rel.tag;
+      verEl.textContent = rel.tag + (rel.date ? ' · ' + rel.date + ' 发布' : '');
+      if (rel.apk) {
+        btnEl.href = rel.apk;
+        btnEl.setAttribute('download', '');
+        if (btnText) btnText.textContent = '下载最新 APK';
+        if (metaEl) metaEl.innerHTML = '<span class="dl-dot"></span>最新发行版直链 · ' +
+          (rel.size ? fmtSize(rel.size) + ' · ' : '') + '已自动同步';
+      } else {
+        btnEl.href = 'https://gitee.com/dandingjx/jingxin-music/releases';
+        if (btnText) btnText.textContent = '前往 Gitee 下载';
+        if (metaEl) metaEl.innerHTML = '<span class="dl-dot"></span>版本信息随发行版自动同步';
+      }
+      var items = parseBody(rel.body);
+      if (items.length && titleEl && listEl) {
+        titleEl.textContent = rel.tag + ' 更新要点' + (ym ? '（' + ym + '）' : '');
+        listEl.innerHTML = '';
+        items.slice(0, 6).forEach(function (txt) {
+          var li = document.createElement('li');
+          li.textContent = txt;
+          listEl.appendChild(li);
+        });
+      }
+    }
+    function readCache() {
+      try {
+        var raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        var obj = JSON.parse(raw);
+        if (!obj || !obj.data) return null;
+        return obj;
+      } catch (e) { return null; }
+    }
+    function getJSON(url, ms) {
+      return new Promise(function (resolve, reject) {
+        var ctrl = ('AbortController' in window) ? new AbortController() : null;
+        var timer = setTimeout(function () {
+          if (ctrl) ctrl.abort();
+          reject(new Error('timeout'));
+        }, ms || 7000);
+        fetch(url, { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: 'application/json' }, cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (j) { clearTimeout(timer); resolve(j); })
+          .catch(function (e) { clearTimeout(timer); reject(e); });
+      });
+    }
+    var cache = readCache();
+    if (cache) {
+      apply(normalize(cache.data, cache.src));
+      if (Date.now() - (cache.ts || 0) < TTL) return; /* 六小时内直接用缓存，不再请求 */
+    }
+    var sources = [
+      { url: 'https://gitee.com/api/v5/repos/dandingjx/jingxin-music/releases/latest', src: 'gitee' },
+      { url: 'https://api.github.com/repos/ddjinxin/TclawPlay/releases/latest', src: 'github' }
+    ];
+    function tryAt(i) {
+      if (i >= sources.length) return Promise.reject(new Error('all failed'));
+      return getJSON(sources[i].url).then(function (j) {
+        var rel = normalize(j, sources[i].src);
+        if (!rel) throw new Error('empty');
+        return rel;
+      }).catch(function () { return tryAt(i + 1); });
+    }
+    tryAt(0).then(function (rel) {
+      apply(rel);
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), src: rel.src, data: {
+          tag_name: rel.tag, published_at: rel.date, body: rel.body,
+          assets: rel.apk ? [{ name: 'app-release.apk', browser_download_url: rel.apk, size: rel.size }] : []
+        } }));
+      } catch (e) {}
+    }).catch(function () { /* 静默失败，保留页面现有版本信息 */ });
+  })();
+  /* ===== Hero 竖屏演示：默认静音自动播放，点按钮开关声音 ===== */
+  var heroVid = document.querySelector('.hero-phone-screen video');
+  var heroWrap = document.querySelector('.hero-phone-screen');
+  var heroSound = document.getElementById('heroSound');
+  /* 点击屏幕：首次点击才加载视频并播放，再点暂停 */
+  if (heroVid && heroWrap) {
+    heroWrap.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hero-sound')) return;
+      if (!heroVid.getAttribute('src')) {
+        heroVid.src = heroVid.getAttribute('data-src');
+        heroVid.load();
+      }
+      if (heroVid.paused) {
+        var p = heroVid.play(); if (p && p.catch) p.catch(function () {});
+      } else {
+        heroVid.pause();
+      }
+    });
+    heroVid.addEventListener('play', function () { heroWrap.classList.add('playing'); }, true);
+    heroVid.addEventListener('pause', function () { heroWrap.classList.remove('playing'); }, true);
+    /* 滚出视口时暂停节能（回来不自动播，点击再播） */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (!e.isIntersecting) heroVid.pause(); });
+      }, { threshold: 0.15 }).observe(heroVid);
+    }
+  }
+  /* 声音按钮：只切换静音标志，不触发加载；播放后生效 */
+  if (heroVid && heroSound) {
+    heroSound.addEventListener('click', function (e) {
+      e.stopPropagation();
+      heroVid.muted = !heroVid.muted;
+      heroSound.classList.toggle('on', !heroVid.muted);
+      heroSound.setAttribute('aria-pressed', heroVid.muted ? 'false' : 'true');
+      heroSound.setAttribute('aria-label', heroVid.muted ? '开启声音' : '关闭声音');
+    });
+  }
+  /* ===== 返回顶部 ===== */
+  var btn = document.querySelector('.back-to-top');
+  window.addEventListener('scroll', function(){ btn.classList.toggle('visible', window.scrollY > 500); });
+  btn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+
+</body>
+</html>
